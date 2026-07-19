@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-white/90 transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/[0.08] shadow-xl shadow-black/[0.15];
+  }
+
+  .glass-heavy {
+    @apply bg-white/[0.10] backdrop-blur-2xl border border-white/[0.12] shadow-2xl shadow-black/[0.20];
+  }
+
+  .glass-orb {
+    @apply bg-white/[0.08] backdrop-blur-xl border border-white/[0.10] shadow-xl shadow-black/[0.15];
+  }
+
+  .glass-button {
+    @apply bg-white/[0.06] backdrop-blur-md border border-white/[0.08] hover:bg-white/[0.12] transition-all duration-200;
+  }
+
+  .glass-input {
+    @apply bg-white/[0.06] backdrop-blur-md border border-white/[0.10] text-white/90 placeholder-white/40 focus:ring-2 focus:ring-indigo-500/50 outline-none;
+  }
+
+  .glass-glow {
+    box-shadow: 0 0 20px theme('colors.indigo.500/0.15'), 0 0 60px theme('colors.indigo.500/0.05');
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, theme('colors.indigo.500/0.6'), theme('colors.violet.600/0.4'));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 3px;
+  }
+}
