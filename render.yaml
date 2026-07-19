@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pulsechat-api
+    env: node
+    repo: https://github.com/akshayshama/pulsechat-app
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
