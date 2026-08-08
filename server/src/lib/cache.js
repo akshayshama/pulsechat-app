@@ -31,22 +31,24 @@ const memory = new Map();
 
 const ready = () => redis && redis.status === 'ready';
 
+const key = (userId) => `${ONLINE_PREFIX}${String(userId)}`;
+const memoryKey = (userId) => String(userId);
+
 const setOnline = async (userId) => {
-  const key = `${ONLINE_PREFIX}${userId}`;
-  if (ready()) return redis.set(key, '1', 'EX', ONLINE_TTL).catch(() => {});
-  memory.set(userId, Date.now());
+  if (ready()) return redis.set(key(userId), '1', 'EX', ONLINE_TTL).catch(() => {});
+  memory.set(memoryKey(userId), Date.now());
 };
 
 const refreshOnline = setOnline;
 
 const isOnline = async (userId) => {
-  if (ready()) return Boolean(await redis.get(`${ONLINE_PREFIX}${userId}`).catch(() => null));
-  return memory.has(userId);
+  if (ready()) return Boolean(await redis.get(key(userId)).catch(() => null));
+  return memory.has(memoryKey(userId));
 };
 
 const removeOnline = async (userId) => {
-  if (ready()) return redis.del(`${ONLINE_PREFIX}${userId}`).catch(() => {});
-  memory.delete(userId);
+  if (ready()) return redis.del(key(userId)).catch(() => {});
+  memory.delete(memoryKey(userId));
 };
 
 const getOnlineSet = async () => {
