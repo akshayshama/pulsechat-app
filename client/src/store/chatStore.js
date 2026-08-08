@@ -131,23 +131,38 @@ export const useChatStore = create((set, get) => ({
   },
 
   setOnline: (userId, online) => {
-    set((s) => ({
-      onlineUsers: { ...s.onlineUsers, [userId]: online },
-      conversations: s.conversations.map((c) =>
-        c.otherUser._id === userId ? { ...c, otherUser: { ...c.otherUser, online } } : c
-      ),
-    }));
+    set((s) => {
+      const patch = (otherUser) =>
+        otherUser._id === userId ? { ...otherUser, online } : otherUser;
+      return {
+        onlineUsers: { ...s.onlineUsers, [userId]: online },
+        conversations: s.conversations.map((c) =>
+          c.otherUser._id === userId ? { ...c, otherUser: patch(c.otherUser) } : c
+        ),
+        activeConversation:
+          s.activeConversation?.otherUser._id === userId
+            ? { ...s.activeConversation, otherUser: patch(s.activeConversation.otherUser) }
+            : s.activeConversation,
+      };
+    });
   },
 
   setInitialPresence: (onlineIds) => {
     const map = {};
     onlineIds.forEach((id) => (map[id] = true));
-    set((s) => ({
-      onlineUsers: { ...s.onlineUsers, ...map },
-      conversations: s.conversations.map((c) =>
-        map[c.otherUser._id] ? { ...c, otherUser: { ...c.otherUser, online: true } } : c
-      ),
-    }));
+    set((s) => {
+      const patch = (otherUser) => (map[otherUser._id] ? { ...otherUser, online: true } : otherUser);
+      return {
+        onlineUsers: { ...s.onlineUsers, ...map },
+        conversations: s.conversations.map((c) =>
+          map[c.otherUser._id] ? { ...c, otherUser: patch(c.otherUser) } : c
+        ),
+        activeConversation:
+          s.activeConversation && map[s.activeConversation.otherUser._id]
+            ? { ...s.activeConversation, otherUser: patch(s.activeConversation.otherUser) }
+            : s.activeConversation,
+      };
+    });
   },
 
   updateConversation: (conversation) => {
