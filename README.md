@@ -1,8 +1,21 @@
 # PulseChat — Real-Time 1:1 Chat
 
-A full-stack real-time private-messaging app built on the **MERN stack** with **Socket.io** for live messaging, **JWT auth via httpOnly cookies**, and a modern **React (Vite) + Tailwind CSS + Framer Motion** UI.
+> A production-style real-time private-messaging application. Direct (1:1) messaging only, built on the MERN stack with live Socket.io events, cookie-based JWT auth, presence, typing indicators, and read receipts — wrapped in a polished, dark-mode-ready interface.
 
-![stack](https://img.shields.io/badge/stack-MERN-blue) ![realtime](https://img.shields.io/badge/realtime-Socket.io-green)
+<p align="center">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express"/>
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.io"/>
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+  <img src="https://img.shields.io/badge/Zustand-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Zustand"/>
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion"/>
+  <img src="https://img.shields.io/badge/JSON_Web_Tokens-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT"/>
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"/>
+  <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white" alt="Cloudinary"/>
+</p>
 
 ---
 
@@ -69,6 +82,25 @@ Open two browsers (e.g. alice + bob) to see real-time messaging, typing indicato
 | Micro-interactions  | Framer Motion: staggered lists, message pop-in, page transitions, typing dots  |
 | Skeletons           | Shimmer placeholders (not spinners) for the sidebar and message list           |
 | Responsive          | Collapsible mobile sidebar drawer                                              |
+
+---
+
+## Tech Stack
+
+| Layer    | Technology                                                            | Role                                                       |
+| -------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Database | <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" height="22"/> | Document store for users, conversations & messages         |
+| API      | <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" height="22"/> | REST endpoints + middleware                                |
+| Realtime | <img src="https://img.shields.io/badge/Socket.io-010101?style=flat-square&logo=socketdotio&logoColor=white" height="22"/> | Live messaging, typing, presence & read-receipt events     |
+| Runtime  | <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" height="22"/> | JavaScript runtime for the API                             |
+| Frontend | <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" height="22"/> | UI library                                                 |
+| Build    | <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" height="22"/> | Frontend build tool & dev server                           |
+| Styling  | <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" height="22"/> | Utility-first styling + dark mode                          |
+| State    | <img src="https://img.shields.io/badge/Zustand-764ABC?style=flat-square&logo=redux&logoColor=white" height="22"/> | Client-side state management                               |
+| Motion   | <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white" height="22"/> | Animations & micro-interactions                            |
+| Auth     | <img src="https://img.shields.io/badge/JSON_Web_Tokens-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" height="22"/> | Stateless auth via httpOnly cookies                        |
+| Cache    | <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" height="22"/> | Presence cache (optional, in-memory fallback)              |
+| Media    | <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white" height="22"/> | Image uploads (optional, data-URI fallback)                |
 
 ---
 
