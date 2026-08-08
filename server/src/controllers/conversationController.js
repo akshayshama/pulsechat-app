@@ -55,11 +55,12 @@ const searchUsers = async (req, res, next) => {
         { username: { $regex: q, $options: 'i' } },
         { displayName: { $regex: q, $options: 'i' } },
         { email: { $regex: q, $options: 'i' } },
+        { phoneNumber: { $regex: q, $options: 'i' } },
       ];
     }
 
     const users = await User.find(query)
-      .select('username displayName avatar bio')
+      .select('username displayName avatar bio phoneNumber')
       .limit(20);
 
     const withPresence = await Promise.all(
@@ -69,6 +70,7 @@ const searchUsers = async (req, res, next) => {
         displayName: u.displayName || u.username,
         avatar: u.avatar,
         bio: u.bio,
+        phoneNumber: u.phoneNumber,
         online: await isOnline(u._id),
       }))
     );

@@ -3,13 +3,16 @@ import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '../../store/authStore';
 
-const validate = ({ username, email, password }) => {
+const validate = ({ username, email, phoneNumber, password }) => {
   const errors = {};
   if (!username.trim()) errors.username = 'Username is required';
   else if (!/^[a-z0-9_]{3,20}$/.test(username.trim()))
     errors.username = '3-20 chars, letters, numbers, underscores';
   if (!email.trim()) errors.email = 'Email is required';
   else if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = 'Enter a valid email address';
+  if (!phoneNumber.trim()) errors.phoneNumber = 'Phone number is required';
+  else if (!/^\+?[0-9\s()-]{7,20}$/.test(phoneNumber.trim()))
+    errors.phoneNumber = 'Enter a valid phone number (7-20 digits)';
   if (!password) errors.password = 'Password is required';
   else if (password.length < 6) errors.password = 'At least 6 characters';
   return errors;
@@ -18,6 +21,7 @@ const validate = ({ username, email, password }) => {
 export default function SignupForm({ onSwitch }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const signup = useAuthStore((s) => s.signup);
@@ -26,16 +30,25 @@ export default function SignupForm({ onSwitch }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const errs = validate({ username, email, password });
+    const errs = validate({ username, email, phoneNumber, password });
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
       setShake((k) => k + 1);
       return;
     }
-    const res = await signup({ username: username.trim(), email: email.trim(), password });
+    const res = await signup({
+      username: username.trim(),
+      email: email.trim(),
+      phoneNumber: phoneNumber.trim(),
+      password,
+    });
     if (!res.ok) {
       setShake((k) => k + 1);
-      toast.error(res.error);
+      if (/phone/i.test(res.error)) {
+        setErrors((er) => ({ ...er, phoneNumber: res.error }));
+      } else {
+        toast.error(res.error);
+      }
     }
   };
 
@@ -83,6 +96,22 @@ export default function SignupForm({ onSwitch }) {
           autoComplete="email"
         />
         {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium mb-1.5">Phone number</label>
+        <input
+          type="tel"
+          value={phoneNumber}
+          onChange={(e) => {
+            setPhoneNumber(e.target.value);
+            if (errors.phoneNumber) setErrors((er) => ({ ...er, phoneNumber: undefined }));
+          }}
+          placeholder="+1 555 0100"
+          className={`input ${errors.phoneNumber ? 'border-red-500 focus:border-red-500 focus:ring-red-500/30' : ''}`}
+          autoComplete="tel"
+        />
+        {errors.phoneNumber && <p className="mt-1 text-xs text-red-500">{errors.phoneNumber}</p>}
       </div>
 
       <div>

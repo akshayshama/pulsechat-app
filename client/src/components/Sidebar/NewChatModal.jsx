@@ -111,7 +111,7 @@ export default function NewChatModal({ open, onClose }) {
                 <Avatar user={user} showOnline />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold truncate">{fullName(user)}</p>
-                  <p className="text-xs text-ink-soft truncate">@{user.username}{user.bio ? ` · ${user.bio}` : ''}</p>
+                  <p className="text-xs text-ink-soft truncate">@{user.username}{user.phoneNumber ? ` · ${user.phoneNumber}` : ''}</p>
                 </div>
                 <span className="text-xs font-medium text-brand-600 dark:text-brand-400 flex-shrink-0">Chat</span>
               </motion.button>

@@ -132,6 +132,25 @@ export default function ProfilePage() {
             </div>
           </div>
 
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Email</label>
+              <input
+                value={user.email || ''}
+                disabled
+                className="input opacity-60 cursor-not-allowed"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Phone number</label>
+              <input
+                value={user.phoneNumber || ''}
+                disabled
+                className="input opacity-60 cursor-not-allowed"
+              />
+            </div>
+          </div>
+
           <div>
             <label className="block text-sm font-medium mb-1.5">Bio</label>
             <textarea

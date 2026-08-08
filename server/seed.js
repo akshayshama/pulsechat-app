@@ -6,10 +6,10 @@ const Conversation = require('./src/models/Conversation');
 const Message = require('./src/models/Message');
 
 const users = [
-  { username: 'alice', email: 'alice@example.com', password: 'password123', displayName: 'Alice', bio: 'Designer & morning person.' },
-  { username: 'bob', email: 'bob@example.com', password: 'password123', displayName: 'Bob', bio: 'I build things for the web.' },
-  { username: 'charlie', email: 'charlie@example.com', password: 'password123', displayName: 'Charlie', bio: 'Coffee, code, repeat.' },
-  { username: 'dana', email: 'dana@example.com', password: 'password123', displayName: 'Dana', bio: 'Data nerd.' },
+  { username: 'alice', email: 'alice@example.com', phoneNumber: '+1 555 0100', password: 'password123', displayName: 'Alice', bio: 'Designer & morning person.' },
+  { username: 'bob', email: 'bob@example.com', phoneNumber: '+1 555 0101', password: 'password123', displayName: 'Bob', bio: 'I build things for the web.' },
+  { username: 'charlie', email: 'charlie@example.com', phoneNumber: '+1 555 0102', password: 'password123', displayName: 'Charlie', bio: 'Coffee, code, repeat.' },
+  { username: 'dana', email: 'dana@example.com', phoneNumber: '+1 555 0103', password: 'password123', displayName: 'Dana', bio: 'Data nerd.' },
 ];
 
 const seed = async () => {

@@ -17,10 +17,10 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  signup: async ({ username, email, password }) => {
+  signup: async ({ username, email, phoneNumber, password }) => {
     set({ loading: true });
     try {
-      const { data } = await api.post('/auth/signup', { username, email, password });
+      const { data } = await api.post('/auth/signup', { username, email, phoneNumber, password });
       set({ user: data.user, loading: false });
       return { ok: true };
     } catch (err) {

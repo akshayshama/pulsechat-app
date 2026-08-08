@@ -21,6 +21,13 @@ const userSchema = new mongoose.Schema(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email'],
     },
+    phoneNumber: {
+      type: String,
+      required: [true, 'Phone number is required'],
+      unique: true,
+      trim: true,
+      match: [/^\+?[0-9\s()-]{7,20}$/, 'Please provide a valid phone number'],
+    },
     password: {
       type: String,
       required: [true, 'Password is required'],
@@ -63,6 +70,7 @@ userSchema.methods.toPublicJSON = function () {
     _id: this._id,
     username: this.username,
     email: this.email,
+    phoneNumber: this.phoneNumber,
     displayName: this.displayName || this.username,
     avatar: this.avatar,
     bio: this.bio,

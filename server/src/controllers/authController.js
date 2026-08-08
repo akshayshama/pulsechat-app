@@ -15,15 +15,16 @@ const clearAuthCookie = (res) => {
 
 const signup = async (req, res, next) => {
   try {
-    const { username, email, password } = req.body || {};
+    const { username, email, phoneNumber, password } = req.body || {};
 
-    if (!username || !email || !password) {
-      return res.status(400).json({ message: 'Username, email and password are required' });
+    if (!username || !email || !phoneNumber || !password) {
+      return res.status(400).json({ message: 'Username, email, phone number and password are required' });
     }
 
     const user = await User.create({
       username,
       email,
+      phoneNumber,
       password,
       displayName: username,
     });

@@ -90,9 +90,10 @@ export default function SettingsPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm">Account</p>
                   <p className="text-xs text-ink-soft truncate">{user?.email}</p>
+                  <p className="text-xs text-ink-soft truncate">{user?.phoneNumber || 'No phone number'}</p>
                 </div>
                 <button
                   onClick={() => navigate('/profile')}

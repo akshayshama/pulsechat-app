@@ -43,6 +43,9 @@ export default function ConversationItem({ conversation, isActive, unread, onCli
             </span>
           )}
         </div>
+        {other.phoneNumber && (
+          <p className="truncate text-[11px] text-ink-soft">{other.phoneNumber}</p>
+        )}
         <div className="flex items-center justify-between gap-2">
           <span
             className={`truncate text-xs ${unread > 0 ? 'text-ink font-medium' : 'text-ink-soft'}`}

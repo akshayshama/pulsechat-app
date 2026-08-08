@@ -39,12 +39,12 @@ The Vite dev server proxies `/api` and `/socket.io` to the Express server, so au
 
 ## Demo Users (after `npm run seed`)
 
-| Email               | Password    | Username | Notes                               |
-| ------------------- | ----------- | -------- | ----------------------------------- |
-| alice@example.com   | password123 | alice    | seeded chats with bob & charlie     |
-| bob@example.com     | password123 | bob      | seeded chats with alice & dana      |
-| charlie@example.com | password123 | charlie  | seeded chats with alice             |
-| dana@example.com    | password123 | dana     | seeded chats with bob               |
+| Email               | Phone        | Password    | Username | Notes                           |
+| ------------------- | ------------ | ----------- | -------- | ------------------------------- |
+| alice@example.com   | +1 555 0100  | password123 | alice    | seeded chats with bob & charlie |
+| bob@example.com     | +1 555 0101  | password123 | bob      | seeded chats with alice & dana  |
+| charlie@example.com | +1 555 0102  | password123 | charlie  | seeded chats with alice         |
+| dana@example.com    | +1 555 0103  | password123 | dana     | seeded chats with bob           |
 
 Open two browsers (e.g. alice + bob) to see real-time messaging, typing indicators, read receipts, and presence dots in action.
 
@@ -55,6 +55,7 @@ Open two browsers (e.g. alice + bob) to see real-time messaging, typing indicato
 | Feature             | Implementation                                                                 |
 | ------------------- | ------------------------------------------------------------------------------ |
 | Auth                | JWT stored in an **httpOnly cookie** (`SameSite=lax` in dev), bcrypt password hashing |
+| Identity fields     | Username, email, and phone number shown/matched in search and on profiles      |
 | 1:1 conversations   | Private DMs only — start a chat from the sidebar's "New message" modal         |
 | Real-time messaging | Socket.io events, persisted to MongoDB with paginated history                  |
 | Read receipts       | Sent → Delivered → Read (double-tick states), synced live across clients       |
@@ -143,6 +144,46 @@ With the server and Vite dev server both running, verify the full realtime flow 
 ```bash
 node e2e.mjs
 ```
+
+---
+
+## Deploying
+
+The API runs on **Render** (Express + Socket.io need a persistent server — they don't fit Vercel serverless) and the client on **Vercel** (static Vite build).
+
+### 1. MongoDB Atlas (database)
+
+1. Sign up free at <https://www.mongodb.com/cloud/atlas> and create a **Free (M0)** cluster.
+2. Under **Database Access**, create a database user (e.g. `pulsechat`) and note the password.
+3. Under **Network Access**, add `0.0.0.0/0` (allow all) so Render can reach it.
+4. Click **Connect → Drivers** and copy the connection string, e.g. `mongodb+srv://pulsechat:<password>@cluster0.xxxxx.mongodb.net/pulsechat`. Replace `<password>` with your user's password.
+
+### 2. Server → Render
+
+1. Push this repo to GitHub.
+2. In Render, **New → Web Service**, pick the repo (root dir: `server`). It uses `server/render.yaml` if you import via **Blueprint**, otherwise set manually:
+   - Build command: `npm install`
+   - Start command: `npm start`
+   - Health check path: `/api/health`
+3. Add env vars:
+   - `NODE_ENV=production`
+   - `MONGODB_URI=<your Atlas string>`
+   - `JWT_SECRET=<long random string>`
+   - `JWT_EXPIRES_IN=7d`
+   - `CLIENT_URL=https://<your-vercel-app>.vercel.app` (set after step 3, then redeploy)
+   - `REDIS_URL` / `CLOUDINARY_*` left empty → in-memory + data-URI fallbacks
+4. Deploy and note your API URL, e.g. `https://pulsechat-api.onrender.com`.
+
+> The free Render instance spins down after ~15 min of inactivity; the first request after idle takes a few seconds to wake up.
+
+### 3. Client → Vercel
+
+1. In Vercel, **Add New → Project**, import the repo, set **Root Directory** to `client` (the included `vercel.json` handles the SPA build).
+2. Add env vars:
+   - `VITE_API_URL=https://<your-render-api-url>/api`
+   - `VITE_SOCKET_URL=https://<your-render-api-url>`
+3. Deploy — you get a URL like `https://pulsechat-abc.vercel.app`.
+4. Back on Render, set `CLIENT_URL` to that Vercel URL and redeploy the API.
 
 ---
 
