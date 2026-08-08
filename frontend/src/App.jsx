@@ -14,7 +14,7 @@ export default function App() {
   }, [init]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <div className="h-screen w-screen overflow-hidden">
         <Routes>
           <Route path="/auth" element={<AuthPage />} />

@@ -74,13 +74,15 @@ export default function SignupForm({ onSwitch }) {
         />
       </div>
 
-      <button
+      <motion.button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white font-semibold rounded-lg transition-colors disabled:opacity-50"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        className="w-full py-3 bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? 'Creating account...' : 'Create Account'}
-      </button>
+      </motion.button>
 
       <p className="text-center text-sm text-white/50">
         Already have an account?{' '}
