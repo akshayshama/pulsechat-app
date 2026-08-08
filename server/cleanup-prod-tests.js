@@ -5,7 +5,7 @@ const User = require('./src/models/User');
 const Conversation = require('./src/models/Conversation');
 const Message = require('./src/models/Message');
 
-const TEST = /^(proda_|prodb_|probe_|probeb_|testtmp|tmpx)/i;
+const TEST = /^(proda_|prodb_|probe|probeb_|testtmp|tmpx)/i;
 
 async function main() {
   await connectDB();
