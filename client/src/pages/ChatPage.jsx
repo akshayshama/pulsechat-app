@@ -51,7 +51,7 @@ export default function ChatPage() {
       </div>
 
       {/* Chat area */}
-      <main className="flex-1 flex flex-col min-w-0 relative z-10">
+      <main className="flex-1 flex flex-col min-w-0 relative z-10 bg-canvas">
         <ChatWindow onOpenSidebar={() => setSidebarOpen(true)} />
       </main>
     </div>
