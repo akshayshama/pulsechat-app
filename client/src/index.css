@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 248 249 252;
+    --panel: 255 255 255;
+    --panel-2: 242 244 248;
+    --line: 228 231 236;
+    --ink: 17 24 39;
+    --ink-soft: 100 116 139;
+  }
+
+  .dark {
+    --canvas: 10 12 20;
+    --panel: 18 21 31;
+    --panel-2: 24 28 41;
+    --line: 36 41 58;
+    --ink: 236 239 245;
+    --ink-soft: 148 158 178;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-soft hover:bg-brand-700 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-panel-2 hover:text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-panel px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-panel-2 px-2 py-0.5 text-[11px] font-medium text-ink-soft;
+  }
+}
+
+/* Slim scrollbars */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 158 178 / 0.35) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgb(148 158 178 / 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
