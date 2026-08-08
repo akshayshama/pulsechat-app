@@ -102,15 +102,30 @@ export default function ChatWindow({ onOpenSidebar }) {
 
   if (!activeConversation) {
     return (
-      <div className="flex-1 flex items-center justify-center">
-        <div className="text-center px-6">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-panel border border-line flex items-center justify-center shadow-soft">
-            <svg className="w-8 h-8 text-ink-soft" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
+      <div className="flex-1 flex flex-col min-w-0 h-full">
+        <div className="flex items-center px-3 sm:px-4 py-3 border-b border-line bg-panel">
+          {onOpenSidebar && (
+            <button
+              onClick={onOpenSidebar}
+              className="md:hidden w-9 h-9 rounded-xl border border-line bg-panel text-ink-soft hover:text-ink flex items-center justify-center flex-shrink-0"
+              title="Open sidebar"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          )}
+        </div>
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-center px-6">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-panel border border-line flex items-center justify-center shadow-soft">
+              <svg className="w-8 h-8 text-ink-soft" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h2 className="text-lg font-semibold">Welcome to PulseChat</h2>
+            <p className="text-sm text-ink-soft mt-1">Select a conversation to start messaging</p>
           </div>
-          <h2 className="text-lg font-semibold">Welcome to PulseChat</h2>
-          <p className="text-sm text-ink-soft mt-1">Select a conversation to start messaging</p>
         </div>
       </div>
     );
