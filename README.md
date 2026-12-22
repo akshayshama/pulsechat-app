@@ -15,6 +15,10 @@
   <a href="https://jwt.io/"><img src="https://img.shields.io/badge/JSON_Web_Tokens-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT"/></a>
 </p>
 
+<p align="center">
+  <a href="https://pulsechat-gamma.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-PulseChat-00D4FF?style=for-the-badge&logo=vercel&logoColor=black" alt="Live Demo"/></a>
+</p>
+
 ---
 
 ## Quick Start
